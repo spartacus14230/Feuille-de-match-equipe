@@ -4,677 +4,392 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DARTSLIVE Match Équipe</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #0a1628;
-    background-image: 
-        radial-gradient(circle at 20% 50%, rgba(13, 71, 161, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(13, 71, 161, 0.15) 0%, transparent 50%),
-        repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255,255,255,0.02) 2px, rgba(255,255,255,0.02) 4px);
+    font-family: 'Rajdhani', sans-serif;
+    background: #080c18;
+    background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(0, 80, 220, 0.18) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 50%, rgba(220, 30, 50, 0.18) 0%, transparent 55%),
+        radial-gradient(circle at 50% 0%, rgba(255,255,255,0.04) 0%, transparent 40%);
     background-attachment: fixed;
     min-height: 100vh;
     color: #fff;
-    padding: 0;
-    margin: 0;
+    overflow-x: hidden;
 }
 
-.container {
-    max-width: 100%;
-    margin: 0 auto;
-    padding: 0;
-}
+.container { max-width: 100%; margin: 0 auto; }
 
 header {
     text-align: center;
-    padding: 20px;
-    background: linear-gradient(180deg, #1a2845 0%, #0d1b2e 100%);
-    border-radius: 0;
-    margin-bottom: 0;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-    border-bottom: 2px solid #1e3a5f;
+    padding: 18px 20px;
+    background: linear-gradient(90deg, rgba(0,60,180,0.4) 0%, rgba(20,20,40,0.95) 50%, rgba(180,20,40,0.4) 100%);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
     position: relative;
+    overflow: hidden;
 }
-
 header::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, transparent, #4fc3f7, transparent);
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #1565c0, #4fc3f7, #fff, #ff5252, #c62828);
 }
-
+header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(21,101,192,0.6), transparent 30%, transparent 70%, rgba(198,40,40,0.6));
+}
 header h1 {
-    font-size: 1.4em;
-    margin-bottom: 0;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5em;
     font-weight: 700;
-    letter-spacing: 3px;
+    letter-spacing: 6px;
     text-transform: uppercase;
-    color: #fff;
-    text-shadow: 0 2px 10px rgba(79, 195, 247, 0.5);
+    background: linear-gradient(90deg, #64b5f6, #fff, #ef5350);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .score-board {
     display: flex;
     justify-content: space-around;
     align-items: center;
-    background: linear-gradient(180deg, #1a2f4d 0%, #0f1e33 100%);
-    border-radius: 0;
-    padding: 30px 20px;
-    margin-bottom: 0;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-    border-bottom: 2px solid #1e3a5f;
-    border-top: 2px solid #1e3a5f;
+    padding: 28px 20px;
+    position: relative;
+    background: linear-gradient(180deg, rgba(8,12,24,0.95) 0%, rgba(15,20,40,0.9) 100%);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.score-board::before {
+    content: '';
+    position: absolute; top: 0; bottom: 0; left: 0; width: 50%;
+    background: linear-gradient(135deg, rgba(21,101,192,0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+.score-board::after {
+    content: '';
+    position: absolute; top: 0; bottom: 0; right: 0; width: 50%;
+    background: linear-gradient(225deg, rgba(198,40,40,0.08) 0%, transparent 70%);
+    pointer-events: none;
 }
 
-.team-score {
-    text-align: center;
-    flex: 1;
-}
-
+.team-score { text-align: center; flex: 1; position: relative; z-index: 1; }
 .team-name {
-    font-size: 0.95em;
-    margin-bottom: 10px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85em; margin-bottom: 8px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 3px;
 }
-
-.local {
-    color: #4dabf7;
-    text-shadow: 0 0 10px rgba(77, 171, 247, 0.5);
-}
-
-.visiteur {
-    color: #ff6b6b;
-    text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
-}
-
+.local { color: #42a5f5; text-shadow: 0 0 20px rgba(66,165,245,0.4); }
+.visiteur { color: #ef5350; text-shadow: 0 0 20px rgba(239,83,80,0.4); }
 .score {
-    font-size: 3.5em;
-    font-weight: 700;
-    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    font-family: 'Oswald', sans-serif;
+    font-size: 4em; font-weight: 700; line-height: 1;
 }
-
+.score.local { text-shadow: 0 0 30px rgba(66,165,245,0.5), 0 4px 15px rgba(0,0,0,0.5); }
+.score.visiteur { text-shadow: 0 0 30px rgba(239,83,80,0.5), 0 4px 15px rgba(0,0,0,0.5); }
 .vs {
-    font-size: 1.8em;
-    opacity: 0.4;
-    margin: 0 15px;
-    font-weight: 300;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.6em; opacity: 0.25; margin: 0 10px;
+    font-weight: 700; letter-spacing: 2px; position: relative; z-index: 1;
 }
 
 .manche-info {
-    background: linear-gradient(180deg, #0d1b2e 0%, #162841 100%);
-    border-radius: 0;
-    padding: 30px;
-    text-align: center;
-    margin-bottom: 0;
-    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
-    border-bottom: 2px solid #1e3a5f;
-    border-top: 1px solid rgba(79, 195, 247, 0.2);
+    padding: 25px 20px; text-align: center; position: relative;
+    background: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.03) 0%, transparent 70%);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
 }
-
 .manche-numero {
-    font-size: 1.1em;
-    margin-bottom: 8px;
-    opacity: 0.9;
-    font-weight: 500;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.6em; font-weight: 600; letter-spacing: 4px;
+    text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 5px;
 }
-
+.manche-numero span { color: #fff; font-weight: 700; }
 .manche-type {
-    font-size: 3em;
-    font-weight: 700;
-    color: #ffd43b;
-    text-shadow: 0 4px 15px rgba(255, 212, 59, 0.5);
-    letter-spacing: 3px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 3.5em; font-weight: 700; letter-spacing: 6px;
+    line-height: 1.1; display: inline-block;
+}
+.manche-type.type-501, .manche-type.type-701 {
+    background: linear-gradient(180deg, #fff 0%, #90caf9 50%, #42a5f5 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; filter: drop-shadow(0 4px 15px rgba(66,165,245,0.5));
+}
+.manche-type.type-cricket {
+    background: linear-gradient(180deg, #fff 0%, #ef9a9a 50%, #ef5350 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; filter: drop-shadow(0 4px 15px rgba(239,83,80,0.5));
 }
 
 .positionnement {
-    background: rgba(10, 22, 40, 0.6);
-    backdrop-filter: none;
-    border-radius: 0;
-    padding: 0;
-    margin-bottom: 0;
-    box-shadow: none;
-    border-bottom: 2px solid #1e3a5f;
+    background: rgba(8, 12, 24, 0.5);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
 }
-
 .positionnement h3 {
-    text-align: center;
-    padding: 20px;
-    margin-bottom: 0;
-    font-size: 1.2em;
-    font-weight: 600;
-    letter-spacing: 1px;
-    background: linear-gradient(180deg, #0d1b2e 0%, #162841 100%);
-    border-bottom: 2px solid #1e3a5f;
+    text-align: center; padding: 16px;
+    font-family: 'Oswald', sans-serif; font-size: 1.1em; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.6);
+    background: linear-gradient(90deg, rgba(0,60,180,0.1), rgba(15,20,40,0.8), rgba(180,20,40,0.1));
+    border-bottom: 1px solid rgba(255,255,255,0.06);
 }
-
-.positions-container {
-    display: flex;
-    gap: 0;
-    width: 100%;
-}
-
-.table-section {
-    margin-bottom: 0;
-    flex: 1;
-    padding: 25px;
-    background: rgba(10, 22, 40, 0.6);
-}
-
-.table-section.local-section {
-    border-right: 2px solid #1e3a5f;
-}
-
+.positions-container { display: flex; gap: 0; width: 100%; }
+.table-section { flex: 1; padding: 20px; }
+.table-section.local-section { border-right: 1px solid rgba(255,255,255,0.06); }
 .table-title {
-    padding: 15px;
-    border-radius: 8px;
-    text-align: center;
-    font-weight: 700;
-    margin-bottom: 15px;
-    font-size: 1.2em;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    border: 2px solid;
+    padding: 12px; border-radius: 6px; text-align: center;
+    font-family: 'Oswald', sans-serif; font-weight: 700; margin-bottom: 15px;
+    font-size: 1.1em; letter-spacing: 3px; text-transform: uppercase;
 }
-
 .local-title {
-    background: linear-gradient(135deg, rgba(33, 150, 243, 0.2), rgba(13, 71, 161, 0.3));
-    color: #4fc3f7;
-    border-color: #2196f3;
-    box-shadow: 0 0 20px rgba(33, 150, 243, 0.3);
-    text-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+    background: linear-gradient(135deg, rgba(21,101,192,0.15), rgba(21,101,192,0.05));
+    color: #64b5f6; border: 1px solid rgba(66,165,245,0.25);
 }
-
 .visiteur-title {
-    background: linear-gradient(135deg, rgba(244, 67, 54, 0.2), rgba(183, 28, 28, 0.3));
-    color: #ff6b6b;
-    border-color: #f44336;
-    box-shadow: 0 0 20px rgba(244, 67, 54, 0.3);
-    text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+    background: linear-gradient(135deg, rgba(198,40,40,0.15), rgba(198,40,40,0.05));
+    color: #ef5350; border: 1px solid rgba(239,83,80,0.25);
 }
-
 .position-row {
-    display: flex;
-    align-items: center;
-    padding: 14px 12px;
-    margin-bottom: 10px;
-    border-radius: 8px;
-    transition: all 0.2s ease;
-    border: 2px solid transparent;
+    display: flex; align-items: center; padding: 12px 10px;
+    margin-bottom: 8px; border-radius: 6px; border: 1px solid transparent; transition: all 0.2s;
 }
-
-.position-row:hover {
-    transform: translateX(3px);
-    border-color: rgba(255, 255, 255, 0.1);
-}
-
-.position-row.local {
-    background: rgba(33, 150, 243, 0.15);
-    border-left: 4px solid #2196f3;
-}
-
-.position-row.visiteur {
-    background: rgba(244, 67, 54, 0.15);
-    border-left: 4px solid #f44336;
-}
-
+.position-row.local { background: rgba(21,101,192,0.08); border-left: 3px solid rgba(66,165,245,0.5); }
+.position-row.visiteur { background: rgba(198,40,40,0.08); border-left: 3px solid rgba(239,83,80,0.5); }
 .position-numero {
-    background: rgba(13, 27, 46, 0.8);
-    border: 2px solid #1e3a5f;
-    min-width: 100px;
-    padding: 12px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    margin-right: 15px;
-    font-size: 0.95em;
-    letter-spacing: 1px;
+    background: rgba(8,12,24,0.7); border: 1px solid rgba(255,255,255,0.1);
+    min-width: 100px; padding: 10px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Oswald', sans-serif; font-weight: 600; margin-right: 12px;
+    font-size: 0.9em; letter-spacing: 2px;
 }
+.joueur-nom { flex: 1; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 1.2em; letter-spacing: 1px; }
 
-.joueur-nom {
-    flex: 1;
-    font-weight: 600;
-    font-size: 1.1em;
-    letter-spacing: 0.5px;
+.next-round {
+    background: linear-gradient(180deg, rgba(255,212,59,0.04) 0%, rgba(8,12,24,0.6) 100%);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    border-top: 1px solid rgba(255,212,59,0.15);
 }
-
-.boutons-resultat {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 0;
-    padding: 20px;
-    background: rgba(10, 22, 40, 0.4);
+.next-round-header {
+    text-align: center; padding: 12px;
+    font-family: 'Oswald', sans-serif; font-size: 0.95em; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase; color: rgba(255,212,59,0.7);
+    background: rgba(255,212,59,0.04); border-bottom: 1px solid rgba(255,212,59,0.1);
 }
+.next-round-header span { color: #ffd43b; font-weight: 700; }
+.next-round-content { display: flex; width: 100%; }
+.next-round-team { flex: 1; padding: 12px 20px; display: flex; flex-direction: column; gap: 6px; }
+.next-round-team:first-child { border-right: 1px solid rgba(255,255,255,0.06); }
+.next-round-player { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 4px; font-size: 1em; font-weight: 600; opacity: 0.7; }
+.next-round-player.local { color: #64b5f6; }
+.next-round-player.visiteur { color: #ef5350; }
+.next-round-player .nr-pos { font-family: 'Oswald', sans-serif; font-size: 0.8em; letter-spacing: 1px; min-width: 70px; text-align: center; opacity: 0.6; }
 
+.boutons-resultat { display: flex; gap: 0; }
 .btn {
-    flex: 1;
-    padding: 22px;
-    border: none;
-    border-radius: 15px;
-    font-size: 1.1em;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    flex: 1; padding: 22px; border: none;
+    font-family: 'Oswald', sans-serif; font-size: 1.1em; font-weight: 700;
+    cursor: pointer; transition: all 0.2s; text-transform: uppercase; letter-spacing: 2px;
 }
-
-.btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-}
-
-.btn:active {
-    transform: scale(0.98);
-}
-
-.btn-local {
-    background: linear-gradient(135deg, #4dabf7, #339af0);
-    color: #fff;
-}
-
-.btn-local:hover {
-    background: linear-gradient(135deg, #339af0, #228be6);
-}
-
-.btn-visiteur {
-    background: linear-gradient(135deg, #ff6b6b, #fa5252);
-    color: #fff;
-}
-
-.btn-visiteur:hover {
-    background: linear-gradient(135deg, #fa5252, #f03e3e);
-}
-
+.btn:active { transform: scale(0.97); }
+.btn-local { background: linear-gradient(135deg, #1565c0, #1976d2); color: #fff; border-right: 1px solid rgba(0,0,0,0.3); }
+.btn-local:hover { background: linear-gradient(135deg, #1976d2, #1e88e5); }
+.btn-visiteur { background: linear-gradient(135deg, #c62828, #d32f2f); color: #fff; }
+.btn-visiteur:hover { background: linear-gradient(135deg, #d32f2f, #e53935); }
 .btn-undo {
-    background: rgba(255, 193, 7, 0.15);
-    border: 2px solid #ffc107;
-    color: #ffc107;
-    padding: 16px;
-    width: calc(100% - 40px);
-    margin: 20px;
-    margin-bottom: 0;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: 700;
-    transition: all 0.3s ease;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+    background: rgba(255,193,7,0.08); border: 1px solid rgba(255,193,7,0.3);
+    color: #ffc107; padding: 14px; width: 100%; cursor: pointer;
+    font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 0.95em;
+    letter-spacing: 3px; text-transform: uppercase; transition: all 0.2s;
 }
-
-.btn-undo:hover {
-    background: rgba(255, 193, 7, 0.25);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
-}
-
+.btn-undo:hover { background: rgba(255,193,7,0.15); }
 .btn-reset {
-    background: rgba(244, 67, 54, 0.15);
-    color: #ff6b6b;
-    padding: 16px;
-    width: calc(100% - 40px);
-    border: 2px solid #f44336;
-    border-radius: 8px;
-    cursor: pointer;
-    margin: 20px;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+    background: rgba(239,83,80,0.08); color: #ef5350; padding: 14px; width: 100%;
+    border: 1px solid rgba(239,83,80,0.3); cursor: pointer;
+    font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 0.95em;
+    letter-spacing: 3px; text-transform: uppercase; transition: all 0.2s;
 }
-
-.btn-reset:hover {
-    background: rgba(244, 67, 54, 0.25);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
-}
+.btn-reset:hover { background: rgba(239,83,80,0.15); }
 
 .historique {
-    background: rgba(10, 22, 40, 0.6);
-    backdrop-filter: none;
-    border-radius: 0;
-    padding: 25px 20px;
-    max-height: 300px;
-    overflow-y: auto;
-    box-shadow: none;
-    border-top: 2px solid #1e3a5f;
-    border-bottom: 2px solid #1e3a5f;
+    background: rgba(8,12,24,0.6); padding: 20px; max-height: 300px; overflow-y: auto;
+    border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06);
 }
-
-.historique::-webkit-scrollbar {
-    width: 8px;
-}
-
-.historique::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 10px;
-}
-
-.historique::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 10px;
-}
-
+.historique::-webkit-scrollbar { width: 6px; }
+.historique::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+.historique::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 10px; }
 .historique h4 {
-    margin-bottom: 15px;
-    font-size: 1.1em;
-    font-weight: 600;
-    letter-spacing: 1px;
+    margin-bottom: 12px; font-family: 'Oswald', sans-serif; font-size: 1em; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.5);
 }
-
 .historique-item {
-    padding: 12px;
-    margin-bottom: 8px;
-    border-radius: 10px;
-    font-size: 0.95em;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    transition: transform 0.2s ease;
+    padding: 10px 12px; margin-bottom: 6px; border-radius: 4px; font-size: 0.9em;
+    display: flex; justify-content: space-between; align-items: center; font-weight: 500;
 }
+.win-local { background: rgba(66,165,245,0.1); border-left: 3px solid rgba(66,165,245,0.6); color: #90caf9; }
+.win-visiteur { background: rgba(239,83,80,0.1); border-left: 3px solid rgba(239,83,80,0.6); color: #ef9a9a; }
 
-.historique-item:hover {
-    transform: translateX(5px);
-}
-
-.win-local {
-    background: rgba(77, 171, 247, 0.2);
-    border-left: 4px solid #4dabf7;
-}
-
-.win-visiteur {
-    background: rgba(255, 107, 107, 0.2);
-    border-left: 4px solid #ff6b6b;
-}
-
-.setup-screen {
-    background: linear-gradient(180deg, #1a2f4d 0%, #0f1e33 100%);
-    border-radius: 0;
-    padding: 0;
-    box-shadow: none;
-    border: none;
-}
-
+.setup-screen { background: linear-gradient(180deg, rgba(15,20,40,0.95) 0%, rgba(8,12,24,0.98) 100%); }
 .setup-screen h2 {
-    text-align: center;
-    margin-bottom: 0;
-    padding: 25px;
-    font-size: 1.6em;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    background: linear-gradient(180deg, #0d1b2e 0%, #162841 100%);
-    border-bottom: 2px solid #1e3a5f;
-    color: #4fc3f7;
-    text-shadow: 0 0 20px rgba(79, 195, 247, 0.5);
+    text-align: center; padding: 25px;
+    font-family: 'Oswald', sans-serif; font-size: 1.5em; font-weight: 700;
+    letter-spacing: 5px; text-transform: uppercase;
+    background: linear-gradient(90deg, rgba(0,60,180,0.15), rgba(15,20,40,0.95), rgba(180,20,40,0.15));
+    border-bottom: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.8);
 }
-
-.teams-container {
-    display: flex;
-    gap: 0;
-    width: 100%;
-}
-
-.team-setup {
-    margin-bottom: 0;
-    padding: 30px;
-    background: rgba(10, 22, 40, 0.6);
-    border-bottom: 1px solid #1e3a5f;
-    flex: 1;
-}
-
-.team-setup.local {
-    border-right: 2px solid #1e3a5f;
-}
-
+.teams-container { display: flex; gap: 0; width: 100%; }
+.team-setup { padding: 25px; flex: 1; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.team-setup.local { border-right: 1px solid rgba(255,255,255,0.06); }
 .team-setup h3 {
-    margin-bottom: 20px;
-    padding: 15px;
-    border-radius: 8px;
-    font-size: 1.3em;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    text-align: center;
-    border: 2px solid;
+    margin-bottom: 18px; padding: 12px; border-radius: 6px;
+    font-family: 'Oswald', sans-serif; font-size: 1.15em; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase; text-align: center;
 }
-
-.team-setup.local h3 {
-    background: linear-gradient(135deg, rgba(33, 150, 243, 0.2), rgba(13, 71, 161, 0.3));
-    color: #4fc3f7;
-    border-color: #2196f3;
-    box-shadow: 0 0 20px rgba(33, 150, 243, 0.3);
-    text-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
-}
-
-.team-setup.visiteur h3 {
-    background: linear-gradient(135deg, rgba(244, 67, 54, 0.2), rgba(183, 28, 28, 0.3));
-    color: #ff6b6b;
-    border-color: #f44336;
-    box-shadow: 0 0 20px rgba(244, 67, 54, 0.3);
-    text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
-}
-
+.team-setup.local h3 { background: rgba(21,101,192,0.1); color: #64b5f6; border: 1px solid rgba(66,165,245,0.2); }
+.team-setup.visiteur h3 { background: rgba(198,40,40,0.1); color: #ef5350; border: 1px solid rgba(239,83,80,0.2); }
 .team-setup input {
-    width: 100%;
-    padding: 16px;
-    margin-bottom: 12px;
-    border: 2px solid #1e3a5f;
-    border-radius: 8px;
-    background: rgba(13, 27, 46, 0.8);
-    color: #fff;
-    font-size: 1.1em;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    text-align: center;
-    letter-spacing: 1px;
+    width: 100%; padding: 14px; margin-bottom: 10px;
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 6px;
+    background: rgba(8,12,24,0.7); color: #fff;
+    font-family: 'Rajdhani', sans-serif; font-size: 1.05em; font-weight: 600;
+    text-align: center; letter-spacing: 1px; transition: all 0.2s;
 }
-
-.team-setup input:focus {
-    outline: none;
-    background: rgba(13, 27, 46, 1);
-    border-color: #4fc3f7;
-    box-shadow: 0 0 20px rgba(79, 195, 247, 0.3), inset 0 2px 10px rgba(0, 0, 0, 0.5);
-}
-
-.team-setup input::placeholder {
-    color: rgba(255, 255, 255, 0.4);
-    font-weight: 500;
-}
-
-.btn-start {
-    width: 100%;
-    padding: 22px;
-    background: linear-gradient(180deg, #4fc3f7 0%, #0288d1 100%);
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    font-size: 1.4em;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 20px rgba(79, 195, 247, 0.5), inset 0 -2px 10px rgba(0, 0, 0, 0.3);
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    margin: 30px;
-    margin-bottom: 15px;
-    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-}
-
-.btn-start:hover {
-    background: linear-gradient(180deg, #29b6f6, #0277bd 100%);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 25px rgba(79, 195, 247, 0.6), inset 0 -2px 10px rgba(0, 0, 0, 0.3);
-}
-
-.btn-start:active {
-    transform: translateY(0);
-    box-shadow: 0 2px 10px rgba(79, 195, 247, 0.4), inset 0 2px 10px rgba(0, 0, 0, 0.5);
-}
+.team-setup input:focus { outline: none; border-color: rgba(255,255,255,0.3); background: rgba(8,12,24,0.9); }
+.team-setup input::placeholder { color: rgba(255,255,255,0.25); font-weight: 500; }
 
 .buttons-container {
-    padding: 0 30px 30px 30px;
-    background: rgba(10, 22, 40, 0.6);
+    padding: 25px; display: flex; flex-direction: column; align-items: center;
+    gap: 12px; background: rgba(8,12,24,0.4);
 }
-
+.btn-start {
+    display: block; width: 100%; padding: 20px;
+    background: linear-gradient(90deg, #1565c0, #7b1fa2, #c62828);
+    color: #fff; border: none; border-radius: 6px;
+    font-family: 'Oswald', sans-serif; font-size: 1.3em; font-weight: 700;
+    cursor: pointer; transition: all 0.3s; text-transform: uppercase;
+    letter-spacing: 4px; position: relative; overflow: hidden;
+}
+.btn-start::before {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition: left 0.5s;
+}
+.btn-start:hover::before { left: 100%; }
+.btn-start:hover { box-shadow: 0 4px 25px rgba(123,31,162,0.4); }
+.btn-start:active { transform: scale(0.98); }
 .btn-clear {
-    width: 100%;
-    padding: 14px;
-    background: rgba(244, 67, 54, 0.15);
-    color: #ff6b6b;
-    border: 2px solid #f44336;
-    border-radius: 8px;
-    font-size: 1em;
-    font-weight: 600;
-    cursor: pointer;
-    margin: 0;
-    margin-bottom: 15px;
-    transition: all 0.3s ease;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+    width: 100%; padding: 12px; background: transparent;
+    color: rgba(239,83,80,0.6); border: 1px solid rgba(239,83,80,0.2); border-radius: 6px;
+    font-family: 'Oswald', sans-serif; font-size: 0.9em; font-weight: 600;
+    cursor: pointer; letter-spacing: 3px; text-transform: uppercase; transition: all 0.2s;
 }
-
-.btn-clear:hover {
-    background: rgba(244, 67, 54, 0.25);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(244, 67, 54, 0.4);
-}
+.btn-clear:hover { background: rgba(239,83,80,0.08); color: #ef5350; }
 
 .match-termine {
-    text-align: center;
-    padding: 50px 30px;
-    background: linear-gradient(180deg, #0d1b2e 0%, #162841 100%);
-    border-radius: 0;
-    color: #fff;
-    box-shadow: inset 0 0 50px rgba(79, 195, 247, 0.2);
-    border-top: 3px solid #4fc3f7;
-    border-bottom: 3px solid #4fc3f7;
+    text-align: center; padding: 50px 30px; position: relative;
+    background: radial-gradient(ellipse at 30% 50%, rgba(21,101,192,0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 50%, rgba(198,40,40,0.15) 0%, transparent 50%),
+        linear-gradient(180deg, rgba(8,12,24,0.98) 0%, rgba(15,20,40,0.95) 100%);
+    border-top: 2px solid; border-image: linear-gradient(90deg, #1565c0, #7b1fa2, #c62828) 1;
+    border-bottom: 2px solid;
 }
-
 .match-termine h2 {
-    font-size: 2.5em;
-    margin-bottom: 20px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-shadow: 0 0 20px rgba(79, 195, 247, 0.8);
-    color: #4fc3f7;
-    text-transform: uppercase;
+    font-family: 'Oswald', sans-serif; font-size: 2.5em; font-weight: 700;
+    letter-spacing: 5px; text-transform: uppercase;
+    background: linear-gradient(90deg, #64b5f6, #fff, #ef5350);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 15px;
 }
+.score-final { font-family: 'Oswald', sans-serif; font-size: 3em; font-weight: 700; margin: 20px 0; letter-spacing: 4px; display: flex; justify-content: center; align-items: center; gap: 15px; }
+.score-final .sf-local { color: #42a5f5; text-shadow: 0 0 25px rgba(66,165,245,0.5); }
+.score-final .sf-visit { color: #ef5350; text-shadow: 0 0 25px rgba(239,83,80,0.5); }
+.score-final .sf-sep { color: rgba(255,255,255,0.3); font-size: 0.7em; }
+.score-final .sf-team { font-size: 0.4em; letter-spacing: 2px; opacity: 0.7; display: block; color: rgba(255,255,255,0.6); }
+.vainqueur { font-family: 'Oswald', sans-serif; font-size: 2em; font-weight: 700; margin-top: 20px; color: #ffd43b; text-shadow: 0 0 30px rgba(255,212,59,0.6); letter-spacing: 4px; }
 
-.score-final {
-    font-size: 1.7em;
-    font-weight: 700;
-    margin: 20px 0;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+.config-701 { background: linear-gradient(180deg, rgba(255,212,59,0.05) 0%, rgba(8,12,24,0.7) 100%); padding: 25px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.config-701 h3 { text-align: center; font-family: 'Oswald', sans-serif; font-size: 1.2em; font-weight: 700; color: #ffd43b; letter-spacing: 3px; margin-bottom: 6px; }
+.config-701 p { text-align: center; font-size: 0.85em; opacity: 0.5; margin-bottom: 18px; }
+.config-701-teams { display: flex; gap: 0; width: 100%; }
+.config-701-team { flex: 1; padding: 15px; }
+.config-701-team.local-side { border-right: 1px solid rgba(255,255,255,0.06); }
+.config-701-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding: 10px; border-radius: 6px; background: rgba(8,12,24,0.5); border: 1px solid rgba(255,255,255,0.06); }
+.config-701-pos { background: rgba(255,212,59,0.1); border: 1px solid rgba(255,212,59,0.3); color: #ffd43b; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 0.9em; padding: 8px 12px; border-radius: 4px; min-width: 60px; text-align: center; letter-spacing: 1px; }
+.config-701-select { flex: 1; padding: 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; background: rgba(8,12,24,0.7); color: #fff; font-family: 'Rajdhani', sans-serif; font-size: 0.95em; font-weight: 600; cursor: pointer; text-align: center; }
+.config-701-select:focus { outline: none; border-color: #ffd43b; }
+.config-701-select option { background: #0a1628; color: #fff; }
+.btn-valider-701 { display: block; width: calc(100% - 30px); margin: 20px auto 0; padding: 16px; background: linear-gradient(90deg, #f9a825, #ffd43b, #f9a825); color: #080c18; border: none; border-radius: 6px; font-family: 'Oswald', sans-serif; font-size: 1.1em; font-weight: 700; cursor: pointer; letter-spacing: 3px; text-transform: uppercase; transition: all 0.2s; }
+.btn-valider-701:hover { box-shadow: 0 4px 20px rgba(255,212,59,0.4); }
+.config-701-error { text-align: center; color: #ef5350; font-weight: 600; margin-top: 10px; font-size: 0.9em; display: none; }
+
+.hidden { display: none; }
+
+@media (max-width: 1024px) {
+    .score { font-size: 3.5em; }
+    .manche-type { font-size: 3em; }
+    .manche-numero { font-size: 1.4em; }
 }
-
-.vainqueur {
-    font-size: 2em;
-    font-weight: 700;
-    margin-top: 20px;
-    color: #ffd43b;
-    text-shadow: 0 4px 15px rgba(255, 212, 59, 0.6);
-    letter-spacing: 2px;
-}
-
-.hidden {
-    display: none;
-}
-
-@media (max-width: 480px) {
-    body {
-        padding: 15px;
-    }
-    
-    header h1 {
-        font-size: 1.8em;
-    }
-    
-    .score {
-        font-size: 2.8em;
-    }
-    
-    .manche-type {
-        font-size: 2.2em;
-    }
-    
-    .btn {
-        font-size: 1em;
-        padding: 18px;
-    }
-    
-    .position-numero {
-        min-width: 75px;
-        font-size: 0.8em;
-    }
-}
-
 @media (max-width: 768px) {
-    .teams-container {
-        flex-direction: column;
-    }
-    
-    .team-setup.local {
-        border-right: none;
-        border-bottom: 2px solid #1e3a5f;
-    }
-    
-    .positions-container {
-        flex-direction: column;
-    }
-    
-    .table-section.local-section {
-        border-right: none;
-        border-bottom: 2px solid #1e3a5f;
-    }
+    .teams-container, .positions-container, .config-701-teams, .next-round-content { flex-direction: column; }
+    .team-setup.local, .table-section.local-section, .config-701-team.local-side, .next-round-team:first-child { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .score { font-size: 3em; } .vs { font-size: 1.3em; margin: 0 8px; }
+    .manche-type { font-size: 2.5em; } .manche-numero { font-size: 1.3em; }
+    .btn { padding: 18px; font-size: 1em; }
+    .btn-start { font-size: 1.15em; padding: 18px; }
+    .buttons-container { padding: 20px; }
+}
+@media (max-width: 480px) {
+    header h1 { font-size: 1.1em; letter-spacing: 3px; }
+    .setup-screen h2 { font-size: 1.15em; padding: 18px; }
+    .score-board { padding: 20px 10px; }
+    .score { font-size: 2.4em; }
+    .manche-type { font-size: 2em; letter-spacing: 3px; }
+    .manche-numero { font-size: 1.1em; letter-spacing: 2px; }
+    .manche-info { padding: 18px 15px; }
+    .btn { font-size: 0.85em; padding: 16px; letter-spacing: 1px; }
+    .btn-start { font-size: 1em; padding: 16px; letter-spacing: 2px; }
+    .position-numero { min-width: 70px; font-size: 0.85em; padding: 8px; }
+    .joueur-nom { font-size: 1.1em; }
+    .team-setup, .table-section { padding: 15px; }
+    .table-title { font-size: 0.95em; padding: 10px; }
+    .match-termine { padding: 30px 15px; }
+    .match-termine h2 { font-size: 1.8em; }
+    .score-final { font-size: 2.2em; gap: 10px; } .vainqueur { font-size: 1.5em; letter-spacing: 2px; }
+    .next-round-player { font-size: 0.95em; padding: 6px 8px; }
+    .next-round-player .nr-pos { min-width: 55px; font-size: 0.8em; }
 }
 </style>
 </head>
 <body>
 <div class="container">
-    <header>
-        <h1>🎯 DARTSLIVE Match Équipe</h1>
-    </header>
+    <header><h1>DARTSLIVE — MATCH ÉQUIPE</h1></header>
 
     <div id="setupScreen" class="setup-screen">
         <h2>Configuration du Match</h2>
-        
         <div class="teams-container">
             <div class="team-setup local">
-                <h3>🔵 Équipe Locale</h3>
-                <input type="text" id="localTeam" placeholder="Nom de l'équipe" value="">
-                <input type="text" id="local0" placeholder="Joueur 1" value="">
-                <input type="text" id="local1" placeholder="Joueur 2" value="">
-                <input type="text" id="local2" placeholder="Joueur 3" value="">
-                <input type="text" id="local3" placeholder="Joueur 4" value="">
+                <h3>Équipe Locale</h3>
+                <input type="text" id="localTeam" placeholder="Nom de l'équipe">
+                <input type="text" id="local0" placeholder="Joueur 1">
+                <input type="text" id="local1" placeholder="Joueur 2">
+                <input type="text" id="local2" placeholder="Joueur 3">
+                <input type="text" id="local3" placeholder="Joueur 4">
             </div>
-
             <div class="team-setup visiteur">
-                <h3>🔴 Équipe Visiteurs</h3>
-                <input type="text" id="visitTeam" placeholder="Nom de l'équipe" value="">
-                <input type="text" id="visit0" placeholder="Joueur 1" value="">
-                <input type="text" id="visit1" placeholder="Joueur 2" value="">
-                <input type="text" id="visit2" placeholder="Joueur 3" value="">
-                <input type="text" id="visit3" placeholder="Joueur 4" value="">
+                <h3>Équipe Visiteurs</h3>
+                <input type="text" id="visitTeam" placeholder="Nom de l'équipe">
+                <input type="text" id="visit0" placeholder="Joueur 1">
+                <input type="text" id="visit1" placeholder="Joueur 2">
+                <input type="text" id="visit2" placeholder="Joueur 3">
+                <input type="text" id="visit3" placeholder="Joueur 4">
             </div>
         </div>
-
         <div class="buttons-container">
-            <button class="btn-clear" onclick="reinitialiserChamps()">🗑️ Effacer les joueurs</button>
-            <button class="btn-start" onclick="startMatch()">🎯 Commencer le Match</button>
+            <button class="btn-clear" onclick="reinitialiserChamps()">EFFACER LES JOUEURS</button>
+            <button class="btn-start" onclick="startMatch()">COMMENCER LE MATCH</button>
         </div>
     </div>
 
@@ -690,92 +405,77 @@ header h1 {
                 <div class="score visiteur" id="scoreVisit">0</div>
             </div>
         </div>
-
         <div class="manche-info">
-            <div class="manche-numero">Manche <span id="mancheNum">1</span> / 17</div>
+            <div class="manche-numero">MANCHE <span id="mancheNum">1</span> / 17</div>
             <div class="manche-type" id="mancheType">501</div>
         </div>
-
         <div class="positionnement">
-            <h3>📋 Positionnement Machine</h3>
+            <h3>POSITIONNEMENT MACHINE</h3>
             <div id="positionsGrid"></div>
         </div>
-
+        <div id="nextRoundContainer"></div>
         <div class="boutons-resultat">
-            <button class="btn btn-local" onclick="enregistrerResultat('local')">✅ Local Gagne</button>
-            <button class="btn btn-visiteur" onclick="enregistrerResultat('visiteur')">✅ Visiteur Gagne</button>
+            <button class="btn btn-local" onclick="enregistrerResultat('local')">LOCAL GAGNE</button>
+            <button class="btn btn-visiteur" onclick="enregistrerResultat('visiteur')">VISITEUR GAGNE</button>
         </div>
-
-        <button class="btn btn-undo" onclick="annulerDernier()">↩️ Annuler Dernier</button>
-
+        <button class="btn btn-undo" onclick="annulerDernier()">ANNULER DERNIER</button>
         <div class="historique">
-            <h4>📋 Historique</h4>
+            <h4>Historique</h4>
             <div id="historiqueList"></div>
         </div>
-
-        <button class="btn btn-reset" onclick="resetMatch()">🔄 Nouveau Match</button>
+        <button class="btn btn-reset" onclick="resetMatch()">NOUVEAU MATCH</button>
     </div>
 
     <div id="endScreen" class="hidden">
         <div class="match-termine">
-            <h2>🏆 Match Terminé!</h2>
+            <h2>Match Terminé</h2>
             <div class="score-final" id="scoreFinal"></div>
             <div class="vainqueur" id="vainqueur"></div>
         </div>
-
-        <div class="historique" style="margin-top: 15px">
-            <h4>📋 Résumé Complet</h4>
-            <div id="historiqueListFinal"></div>
-        </div>
-
-        <button class="btn-start" style="margin-top: 15px" onclick="resetMatch()">🎯 Nouveau Match</button>
+        <div class="historique"><h4>Résumé Complet</h4><div id="historiqueListFinal"></div></div>
+        <button class="btn-start" style="margin: 15px 25px; width: calc(100% - 50px);" onclick="resetMatch()">NOUVEAU MATCH</button>
     </div>
 </div>
 
 <script>
-let equipeLocale = [];
-let equipeVisiteurs = [];
-let nomEquipeLocale = "";
-let nomEquipeVisiteurs = "";
-let mancheActuelle = 1;
-let scoreLocal = 0;
-let scoreVisiteur = 0;
-let historique = [];
+let equipeLocale = [], equipeVisiteurs = [];
+let nomEquipeLocale = "", nomEquipeVisiteurs = "";
+let mancheActuelle = 1, scoreLocal = 0, scoreVisiteur = 0;
+let historique = [], config701Validee = false;
 
-const TYPES_MANCHES = ["501", "501", "CRICKET", "CRICKET", "501", "501", "CRICKET", "CRICKET", "501", "501", "CRICKET", "CRICKET", "501", "501", "CRICKET", "CRICKET", "701"];
+const TYPES_MANCHES = ["501","501","CRICKET","CRICKET","501","501","CRICKET","CRICKET","501","501","CRICKET","CRICKET","501","501","CRICKET","CRICKET","701"];
 
 const ROTATIONS = {
-    1: { local: [{table: 1, pos: null, joueur: 0}, {table: 3, pos: null, joueur: 1}], visit: [{table: 2, pos: null, joueur: 3}, {table: 4, pos: null, joueur: 2}] },
-    2: { local: [{table: 3, pos: null, joueur: 2}, {table: 1, pos: null, joueur: 3}], visit: [{table: 2, pos: null, joueur: 0}, {table: 4, pos: null, joueur: 1}] },
-    3: { local: [{table: 2, pos: 4, joueur: 0}, {table: 2, pos: 2, joueur: 2}], visit: [{table: 1, pos: 1, joueur: 1}, {table: 1, pos: 3, joueur: 3}] },
-    4: { local: [{table: 2, pos: 2, joueur: 1}, {table: 2, pos: 4, joueur: 3}], visit: [{table: 1, pos: 1, joueur: 0}, {table: 1, pos: 3, joueur: 2}] },
-    5: { local: [{table: 2, pos: null, joueur: 0}, {table: 4, pos: null, joueur: 3}], visit: [{table: 1, pos: null, joueur: 1}, {table: 3, pos: null, joueur: 2}] },
-    6: { local: [{table: 2, pos: null, joueur: 1}, {table: 4, pos: null, joueur: 2}], visit: [{table: 1, pos: null, joueur: 0}, {table: 3, pos: null, joueur: 3}] },
-    7: { local: [{table: 1, pos: 3, joueur: 0}, {table: 1, pos: 1, joueur: 1}], visit: [{table: 2, pos: 4, joueur: 0}, {table: 2, pos: 2, joueur: 1}] },
-    8: { local: [{table: 1, pos: 3, joueur: 2}, {table: 1, pos: 1, joueur: 3}], visit: [{table: 2, pos: 2, joueur: 2}, {table: 2, pos: 4, joueur: 3}] },
-    9: { local: [{table: 4, pos: null, joueur: 0}, {table: 2, pos: null, joueur: 2}], visit: [{table: 3, pos: null, joueur: 0}, {table: 1, pos: null, joueur: 2}] },
-    10: { local: [{table: 4, pos: null, joueur: 1}, {table: 2, pos: null, joueur: 3}], visit: [{table: 3, pos: null, joueur: 1}, {table: 1, pos: null, joueur: 3}] },
-    11: { local: [{table: 1, pos: 1, joueur: 0}, {table: 1, pos: 3, joueur: 3}], visit: [{table: 2, pos: 4, joueur: 2}, {table: 2, pos: 2, joueur: 3}] },
-    12: { local: [{table: 1, pos: 3, joueur: 1}, {table: 1, pos: 1, joueur: 2}], visit: [{table: 2, pos: 2, joueur: 0}, {table: 2, pos: 4, joueur: 1}] },
-    13: { local: [{table: 3, pos: null, joueur: 0}, {table: 1, pos: null, joueur: 1}], visit: [{table: 4, pos: null, joueur: 0}, {table: 2, pos: null, joueur: 2}] },
-    14: { local: [{table: 1, pos: null, joueur: 2}, {table: 3, pos: null, joueur: 3}], visit: [{table: 2, pos: null, joueur: 1}, {table: 4, pos: null, joueur: 3}] },
-    15: { local: [{table: 2, pos: 4, joueur: 1}, {table: 2, pos: 2, joueur: 3}], visit: [{table: 1, pos: 3, joueur: 1}, {table: 1, pos: 1, joueur: 2}] },
-    16: { local: [{table: 2, pos: 2, joueur: 0}, {table: 2, pos: 4, joueur: 2}], visit: [{table: 1, pos: 3, joueur: 0}, {table: 1, pos: 1, joueur: 3}] },
-    17: { local: [{table: null, pos: 1, joueur: 0}, {table: null, pos: 2, joueur: 1}, {table: null, pos: 3, joueur: 2}, {table: null, pos: 4, joueur: 3}], visit: [{table: null, pos: 1, joueur: 3}, {table: null, pos: 2, joueur: 2}, {table: null, pos: 3, joueur: 0}, {table: null, pos: 4, joueur: 1}] }
+    1: { local: [{table:1,pos:null,joueur:0},{table:3,pos:null,joueur:1}], visit: [{table:2,pos:null,joueur:3},{table:4,pos:null,joueur:2}] },
+    2: { local: [{table:3,pos:null,joueur:2},{table:1,pos:null,joueur:3}], visit: [{table:2,pos:null,joueur:0},{table:4,pos:null,joueur:1}] },
+    3: { local: [{table:2,pos:4,joueur:0},{table:2,pos:2,joueur:2}], visit: [{table:1,pos:1,joueur:1},{table:1,pos:3,joueur:3}] },
+    4: { local: [{table:2,pos:2,joueur:1},{table:2,pos:4,joueur:3}], visit: [{table:1,pos:1,joueur:0},{table:1,pos:3,joueur:2}] },
+    5: { local: [{table:2,pos:null,joueur:0},{table:4,pos:null,joueur:3}], visit: [{table:1,pos:null,joueur:1},{table:3,pos:null,joueur:2}] },
+    6: { local: [{table:2,pos:null,joueur:1},{table:4,pos:null,joueur:2}], visit: [{table:1,pos:null,joueur:0},{table:3,pos:null,joueur:3}] },
+    7: { local: [{table:1,pos:3,joueur:0},{table:1,pos:1,joueur:1}], visit: [{table:2,pos:4,joueur:0},{table:2,pos:2,joueur:1}] },
+    8: { local: [{table:1,pos:3,joueur:2},{table:1,pos:1,joueur:3}], visit: [{table:2,pos:2,joueur:2},{table:2,pos:4,joueur:3}] },
+    9: { local: [{table:4,pos:null,joueur:0},{table:2,pos:null,joueur:2}], visit: [{table:3,pos:null,joueur:0},{table:1,pos:null,joueur:2}] },
+    10: { local: [{table:4,pos:null,joueur:1},{table:2,pos:null,joueur:3}], visit: [{table:3,pos:null,joueur:1},{table:1,pos:null,joueur:3}] },
+    11: { local: [{table:1,pos:1,joueur:0},{table:1,pos:3,joueur:3}], visit: [{table:2,pos:4,joueur:2},{table:2,pos:2,joueur:3}] },
+    12: { local: [{table:1,pos:3,joueur:1},{table:1,pos:1,joueur:2}], visit: [{table:2,pos:2,joueur:0},{table:2,pos:4,joueur:1}] },
+    13: { local: [{table:3,pos:null,joueur:0},{table:1,pos:null,joueur:1}], visit: [{table:4,pos:null,joueur:0},{table:2,pos:null,joueur:2}] },
+    14: { local: [{table:1,pos:null,joueur:2},{table:3,pos:null,joueur:3}], visit: [{table:2,pos:null,joueur:1},{table:4,pos:null,joueur:3}] },
+    15: { local: [{table:2,pos:4,joueur:1},{table:2,pos:2,joueur:3}], visit: [{table:1,pos:3,joueur:1},{table:1,pos:1,joueur:2}] },
+    16: { local: [{table:2,pos:2,joueur:0},{table:2,pos:4,joueur:2}], visit: [{table:1,pos:3,joueur:0},{table:1,pos:1,joueur:3}] },
+    17: { local: [{table:null,pos:1,joueur:3},{table:null,pos:2,joueur:1},{table:null,pos:3,joueur:2},{table:null,pos:4,joueur:0}], visit: [{table:null,pos:1,joueur:0},{table:null,pos:2,joueur:3},{table:null,pos:3,joueur:2},{table:null,pos:4,joueur:1}] }
 };
 
 function reinitialiserChamps() {
-    if (confirm("Voulez-vous vraiment effacer tous les noms des joueurs et des équipes ?")) {
-        const ids = ["localTeam", "local0", "local1", "local2", "local3", "visitTeam", "visit0", "visit1", "visit2", "visit3"];
-        ids.forEach(id => { document.getElementById(id).value = ""; });
+    if (confirm("Voulez-vous vraiment effacer tous les noms ?")) {
+        ["localTeam","local0","local1","local2","local3","visitTeam","visit0","visit1","visit2","visit3"].forEach(id => document.getElementById(id).value = "");
     }
 }
 
 function startMatch() {
     nomEquipeLocale = document.getElementById("localTeam").value || "Équipe Locale";
     nomEquipeVisiteurs = document.getElementById("visitTeam").value || "Équipe Visiteurs";
-    equipeLocale = [document.getElementById("local0").value || "Joueur 1", document.getElementById("local1").value || "Joueur 2", document.getElementById("local2").value || "Joueur 3", document.getElementById("local3").value || "Joueur 4"];
-    equipeVisiteurs = [document.getElementById("visit0").value || "Joueur 1", document.getElementById("visit1").value || "Joueur 2", document.getElementById("visit2").value || "Joueur 3", document.getElementById("visit3").value || "Joueur 4"];
+    equipeLocale = [0,1,2,3].map(i => document.getElementById("local"+i).value || "Joueur "+(i+1));
+    equipeVisiteurs = [0,1,2,3].map(i => document.getElementById("visit"+i).value || "Joueur "+(i+1));
     document.getElementById("localTeamName").textContent = nomEquipeLocale;
     document.getElementById("visitTeamName").textContent = nomEquipeVisiteurs;
     document.getElementById("setupScreen").classList.add("hidden");
@@ -785,81 +485,140 @@ function startMatch() {
 
 function afficherManche() {
     document.getElementById("mancheNum").textContent = mancheActuelle;
-    document.getElementById("mancheType").textContent = TYPES_MANCHES[mancheActuelle - 1];
+    const typeEl = document.getElementById("mancheType");
+    const type = TYPES_MANCHES[mancheActuelle - 1];
+    typeEl.textContent = type;
+    typeEl.className = 'manche-type type-' + (type === 'CRICKET' ? 'cricket' : '501');
     document.getElementById("scoreLocal").textContent = scoreLocal;
     document.getElementById("scoreVisit").textContent = scoreVisiteur;
-    document.querySelector('.btn-local').innerHTML = `✅ ${nomEquipeLocale} Gagne`;
-    document.querySelector('.btn-visiteur').innerHTML = `✅ ${nomEquipeVisiteurs} Gagne`;
-    const rotation = ROTATIONS[mancheActuelle];
-    const grid = document.getElementById("positionsGrid");
-    let html = "";
-    html += `<div class="positions-container">`;
-    html += `<div class="table-section local-section"><div class="table-title local-title">🔵 ${nomEquipeLocale}</div>`;
-    rotation.local.forEach(pos => {
-        let positionText = (pos.table && pos.pos) ? `TAB${pos.table} POS${pos.pos}` : (pos.table ? `TAB${pos.table}` : `POS${pos.pos}`);
-        html += `<div class="position-row local"><div class="position-numero">${positionText}</div><div class="joueur-nom">${equipeLocale[pos.joueur]}</div></div>`;
-    });
-    html += `</div><div class="table-section visiteur-section"><div class="table-title visiteur-title">🔴 ${nomEquipeVisiteurs}</div>`;
-    rotation.visit.forEach(pos => {
-        let positionText = (pos.table && pos.pos) ? `TAB${pos.table} POS${pos.pos}` : (pos.table ? `TAB${pos.table}` : `POS${pos.pos}`);
-        html += `<div class="position-row visiteur"><div class="position-numero">${positionText}</div><div class="joueur-nom">${equipeVisiteurs[pos.joueur]}</div></div>`;
-    });
-    html += `</div></div>`;
-    grid.innerHTML = html;
+    document.querySelector('.btn-local').textContent = `${nomEquipeLocale} GAGNE`;
+    document.querySelector('.btn-visiteur').textContent = `${nomEquipeVisiteurs} GAGNE`;
+    if (mancheActuelle === 17 && !config701Validee) { afficherConfig701(); document.getElementById("nextRoundContainer").innerHTML = ""; return; }
+    afficherPositions();
+    afficherMancheSuivante();
 }
 
-function enregistrerResultat(gagnant) {
-    historique.push({ manche: mancheActuelle, type: TYPES_MANCHES[mancheActuelle - 1], gagnant: gagnant });
-    if (gagnant === "local") scoreLocal++; else scoreVisiteur++;
-    afficherHistorique();
-    mancheActuelle++;
-    if (mancheActuelle > 17) terminerMatch(); else afficherManche();
+function afficherConfig701() {
+    const grid = document.getElementById("positionsGrid");
+    let h = `<div class="config-701"><h3>CONFIGURATION 701</h3><p>Attribuez librement les positions de chaque joueur</p><div class="config-701-teams">`;
+    h += `<div class="config-701-team local-side"><div class="table-title local-title">${nomEquipeLocale}</div>`;
+    for (let p=1;p<=4;p++) { h += `<div class="config-701-row"><div class="config-701-pos">POS ${p}</div><select class="config-701-select" id="config701_local_${p}" onchange="swapJoueur('local',${p})">`; equipeLocale.forEach((n,i) => { h += `<option value="${i}"${i===(p-1)?' selected':''}>${n}</option>`; }); h += `</select></div>`; }
+    h += `</div><div class="config-701-team"><div class="table-title visiteur-title">${nomEquipeVisiteurs}</div>`;
+    for (let p=1;p<=4;p++) { h += `<div class="config-701-row"><div class="config-701-pos">POS ${p}</div><select class="config-701-select" id="config701_visit_${p}" onchange="swapJoueur('visit',${p})">`; equipeVisiteurs.forEach((n,i) => { h += `<option value="${i}"${i===(p-1)?' selected':''}>${n}</option>`; }); h += `</select></div>`; }
+    h += `</div></div><button class="btn-valider-701" onclick="validerConfig701()">VALIDER LES POSITIONS</button><div class="config-701-error" id="config701Error"></div></div>`;
+    grid.innerHTML = h;
+}
+
+function swapJoueur(team, posChanged) {
+    const prefix = `config701_${team}_`;
+    const newVal = document.getElementById(prefix + posChanged).value;
+    for (let p = 1; p <= 4; p++) {
+        if (p === posChanged) continue;
+        const otherSelect = document.getElementById(prefix + p);
+        if (otherSelect.value === newVal) {
+            const oldVal = getPreviousValue(team, posChanged, newVal);
+            otherSelect.value = oldVal;
+            break;
+        }
+    }
+    saveCurrentValues(team);
+}
+
+function getPreviousValue(team, pos, excludeVal) {
+    const prefix = `config701_${team}_`;
+    const used = [];
+    for (let p = 1; p <= 4; p++) {
+        used.push(document.getElementById(prefix + p).value);
+    }
+    for (let i = 0; i < 4; i++) {
+        if (!used.includes(String(i)) || String(i) === excludeVal) {
+            // Trouver la valeur manquante (celle qui a été remplacée)
+        }
+    }
+    // La valeur manquante = celle qui n'est plus dans aucun select
+    const allVals = ["0","1","2","3"];
+    const missing = allVals.find(v => {
+        let count = 0;
+        for (let p = 1; p <= 4; p++) {
+            if (document.getElementById(prefix + p).value === v) count++;
+        }
+        return count === 0;
+    });
+    return missing || "0";
+}
+
+function saveCurrentValues(team) {
+    // Stockage implicite via les selects DOM
+}
+
+function validerConfig701() {
+    const err = document.getElementById("config701Error");
+    const lJ=[], vJ=[];
+    for (let p=1;p<=4;p++) { const l=document.getElementById(`config701_local_${p}`).value, v=document.getElementById(`config701_visit_${p}`).value; if(l===""||v===""){err.textContent="Toutes les positions doivent être attribuées !";err.style.display="block";return;} lJ.push(parseInt(l)); vJ.push(parseInt(v)); }
+    if(new Set(lJ).size!==4){err.textContent=`${nomEquipeLocale} : chaque joueur doit avoir une position différente !`;err.style.display="block";return;}
+    if(new Set(vJ).size!==4){err.textContent=`${nomEquipeVisiteurs} : chaque joueur doit avoir une position différente !`;err.style.display="block";return;}
+    ROTATIONS[17]={local:lJ.map((j,i)=>({table:null,pos:i+1,joueur:j})),visit:vJ.map((j,i)=>({table:null,pos:i+1,joueur:j}))};
+    config701Validee=true; afficherPositions(); afficherMancheSuivante();
+}
+
+function afficherPositions() {
+    const rot=ROTATIONS[mancheActuelle], grid=document.getElementById("positionsGrid");
+    const tri=(a,b)=>(a.table||99)-(b.table||99)||(a.pos||99)-(b.pos||99);
+    const lT=[...rot.local].sort(tri), vT=[...rot.visit].sort(tri);
+    let h=`<div class="positions-container"><div class="table-section local-section"><div class="table-title local-title">${nomEquipeLocale}</div>`;
+    lT.forEach(p=>{const t=(p.table&&p.pos)?`TAB${p.table} POS${p.pos}`:(p.table?`TAB${p.table}`:`POS${p.pos}`);h+=`<div class="position-row local"><div class="position-numero">${t}</div><div class="joueur-nom">${equipeLocale[p.joueur]}</div></div>`;});
+    h+=`</div><div class="table-section visiteur-section"><div class="table-title visiteur-title">${nomEquipeVisiteurs}</div>`;
+    vT.forEach(p=>{const t=(p.table&&p.pos)?`TAB${p.table} POS${p.pos}`:(p.table?`TAB${p.table}`:`POS${p.pos}`);h+=`<div class="position-row visiteur"><div class="position-numero">${t}</div><div class="joueur-nom">${equipeVisiteurs[p.joueur]}</div></div>`;});
+    h+=`</div></div>`; grid.innerHTML=h;
+}
+
+function afficherMancheSuivante() {
+    const c=document.getElementById("nextRoundContainer");
+    if(mancheActuelle>=17){c.innerHTML="";return;}
+    const nM=mancheActuelle+1, nT=TYPES_MANCHES[nM-1], nR=ROTATIONS[nM];
+    const tri=(a,b)=>(a.table||99)-(b.table||99)||(a.pos||99)-(b.pos||99);
+    const nL=[...nR.local].sort(tri), nV=[...nR.visit].sort(tri);
+    let h=`<div class="next-round"><div class="next-round-header">PRÉPAREZ-VOUS — MANCHE <span>${nM}</span> · <span>${nT}</span></div><div class="next-round-content"><div class="next-round-team">`;
+    nL.forEach(p=>{const t=(p.table&&p.pos)?`TAB${p.table} P${p.pos}`:(p.table?`TAB${p.table}`:`POS${p.pos}`);h+=`<div class="next-round-player local"><span class="nr-pos">${t}</span><span>${equipeLocale[p.joueur]}</span></div>`;});
+    h+=`</div><div class="next-round-team">`;
+    nV.forEach(p=>{const t=(p.table&&p.pos)?`TAB${p.table} P${p.pos}`:(p.table?`TAB${p.table}`:`POS${p.pos}`);h+=`<div class="next-round-player visiteur"><span class="nr-pos">${t}</span><span>${equipeVisiteurs[p.joueur]}</span></div>`;});
+    h+=`</div></div></div>`; c.innerHTML=h;
+}
+
+function enregistrerResultat(g) {
+    historique.push({manche:mancheActuelle,type:TYPES_MANCHES[mancheActuelle-1],gagnant:g});
+    if(g==="local")scoreLocal++;else scoreVisiteur++;
+    afficherHistorique(); mancheActuelle++;
+    if(mancheActuelle>17)terminerMatch();else afficherManche();
 }
 
 function afficherHistorique() {
-    let html = "";
-    historique.forEach(h => {
-        const classe = h.gagnant === "local" ? "win-local" : "win-visiteur";
-        const nom = h.gagnant === "local" ? nomEquipeLocale : nomEquipeVisiteurs;
-        html += `<div class="historique-item ${classe}"><span>M${h.manche} (${h.type})</span><span><strong>${nom}</strong></span></div>`;
-    });
-    document.getElementById("historiqueList").innerHTML = html;
+    let h=""; historique.forEach(r=>{const cl=r.gagnant==="local"?"win-local":"win-visiteur";const n=r.gagnant==="local"?nomEquipeLocale:nomEquipeVisiteurs;h+=`<div class="historique-item ${cl}"><span>M${r.manche} · ${r.type}</span><span><strong>${n}</strong></span></div>`;});
+    document.getElementById("historiqueList").innerHTML=h;
 }
 
 function annulerDernier() {
-    if (historique.length === 0) return alert("Aucune manche à annuler!");
-    const dernier = historique.pop();
-    if (dernier.gagnant === "local") scoreLocal--; else scoreVisiteur--;
-    mancheActuelle--;
-    afficherManche();
-    afficherHistorique();
+    if(!historique.length)return alert("Aucune manche à annuler!");
+    const d=historique.pop(); if(d.gagnant==="local")scoreLocal--;else scoreVisiteur--;
+    mancheActuelle--; afficherManche(); afficherHistorique();
 }
 
 function terminerMatch() {
     document.getElementById("matchScreen").classList.add("hidden");
     document.getElementById("endScreen").classList.remove("hidden");
-    document.getElementById("scoreFinal").textContent = `${nomEquipeLocale} ${scoreLocal} - ${scoreVisiteur} ${nomEquipeVisiteurs}`;
-    let texteVainqueur = (scoreLocal > scoreVisiteur) ? `🎉 ${nomEquipeLocale} gagne!` : (scoreVisiteur > scoreLocal) ? `🎉 ${nomEquipeVisiteurs} gagne!` : "🤝 Match nul!";
-    document.getElementById("vainqueur").textContent = texteVainqueur;
-    let html = "";
-    historique.forEach(h => {
-        const classe = h.gagnant === "local" ? "win-local" : "win-visiteur";
-        const nom = h.gagnant === "local" ? nomEquipeLocale : nomEquipeVisiteurs;
-        html += `<div class="historique-item ${classe}"><span>M${h.manche} (${h.type})</span><span><strong>${nom}</strong></span></div>`;
-    });
-    document.getElementById("historiqueListFinal").innerHTML = html;
+    document.getElementById("scoreFinal").innerHTML=`<div class="sf-local"><span class="sf-team">${nomEquipeLocale}</span>${scoreLocal}</div><span class="sf-sep">—</span><div class="sf-visit"><span class="sf-team">${nomEquipeVisiteurs}</span>${scoreVisiteur}</div>`;
+    document.getElementById("vainqueur").textContent=(scoreLocal>scoreVisiteur)?`${nomEquipeLocale} remporte le match !`:(scoreVisiteur>scoreLocal)?`${nomEquipeVisiteurs} remporte le match !`:"Match nul !";
+    let h=""; historique.forEach(r=>{const cl=r.gagnant==="local"?"win-local":"win-visiteur";const n=r.gagnant==="local"?nomEquipeLocale:nomEquipeVisiteurs;h+=`<div class="historique-item ${cl}"><span>M${r.manche} · ${r.type}</span><span><strong>${n}</strong></span></div>`;});
+    document.getElementById("historiqueListFinal").innerHTML=h;
 }
 
 function resetMatch() {
-    mancheActuelle = 1;
-    scoreLocal = 0;
-    scoreVisiteur = 0;
-    historique = [];
+    mancheActuelle=1;scoreLocal=0;scoreVisiteur=0;historique=[];config701Validee=false;
     document.getElementById("setupScreen").classList.remove("hidden");
     document.getElementById("matchScreen").classList.add("hidden");
     document.getElementById("endScreen").classList.add("hidden");
-    document.getElementById("historiqueList").innerHTML = "";
-    document.getElementById("historiqueListFinal").innerHTML = "";
+    document.getElementById("historiqueList").innerHTML="";
+    document.getElementById("historiqueListFinal").innerHTML="";
 }
 </script>
 </body>
